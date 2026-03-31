@@ -29,12 +29,22 @@ export function Tooltip({ children, content, position = 'top', delay = 300 }) {
   }
 
   useEffect(() => {
+    if (!isVisible) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        hideTooltip()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
     return () => {
+      window.removeEventListener('keydown', handleKeyDown)
       if (timerRef.current) {
         clearTimeout(timerRef.current)
       }
     }
-  }, [])
+  }, [isVisible, hideTooltip])
 
   return (
     <div 
