@@ -19,6 +19,7 @@ export function Gallery() {
   const [selectedNft, setSelectedNft] = useState(null)
   const [viewMode, setViewMode] = useLocalStorage('gallery-view-mode', 'grid')
   const [searchTerm, setSearchTerm] = useState('')
+  const [imageErrors, setImageErrors] = useState({})
   const closeButtonRef = useRef(null)
   const gridId = useId()
   const searchHintId = `${gridId}-search-hint`
@@ -119,6 +120,10 @@ export function Gallery() {
       event.preventDefault()
       handleNftClick(nft)
     }
+  }
+
+  const handleImageError = (nftId) => {
+    setImageErrors(prev => ({ ...prev, [nftId]: true }))
   }
 
   if (isLoading) {
@@ -307,13 +312,20 @@ export function Gallery() {
             onKeyDown={(event) => handleCardKeyDown(event, nft)}
           >
             <div className="nft-card__image-wrapper">
-              <img
-                src={nft.image}
-                alt={nft.name}
-                className="nft-card__image"
-                loading="lazy"
-                decoding="async"
-              />
+              {imageErrors[nft.id] ? (
+                <div className="nft-card__image-placeholder" aria-label={`Image unavailable for ${nft.name}`}>
+                  <span className="nft-card__placeholder-icon" aria-hidden="true">🖼️</span>
+                </div>
+              ) : (
+                <img
+                  src={nft.image}
+                  alt={nft.name}
+                  className="nft-card__image"
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => handleImageError(nft.id)}
+                />
+              )}
               <div className="nft-card__overlay" aria-hidden="true">
                 <span>View Details</span>
               </div>
@@ -348,7 +360,13 @@ export function Gallery() {
               ×
             </button>
             <div className="modal__image">
-              <img src={selectedNft.image} alt={selectedNft.name} decoding="async" />
+              {imageErrors[selectedNft.id] ? (
+                <div className="modal__image-placeholder" aria-label={`Image unavailable for ${selectedNft.name}`}>
+                  <span className="modal__placeholder-icon" aria-hidden="true">🖼️</span>
+                </div>
+              ) : (
+                <img src={selectedNft.image} alt={selectedNft.name} decoding="async" onError={() => handleImageError(selectedNft.id)} />
+              )}
             </div>
             <div className="modal__content">
               <h2 id="gallery-modal-title" className="modal__title">{selectedNft.name}</h2>
