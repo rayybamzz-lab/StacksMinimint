@@ -29,7 +29,7 @@ export function Toast({ message, type = 'info', onClose }) {
       <span className="toast__icon" aria-hidden="true">{icon}</span>
       <span className="toast__message">{message}</span>
       {onClose && (
-        <button type="button" className="toast__close" onClick={onClose} aria-label={`Dismiss ${type} notification`}>
+        <button type="button" className="toast__close" onClick={onClose} aria-label={`Dismiss ${type} notification`} title="Dismiss notification">
           ×
         </button>
       )}
