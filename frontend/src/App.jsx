@@ -31,8 +31,13 @@ function App() {
 
   useEffect(() => {
     const checkScrollTop = () => {
-      const shouldShow = window.pageYOffset > 400
-      setShowScroll(prev => (prev === shouldShow ? prev : shouldShow))
+      try {
+        const shouldShow = window.pageYOffset > 400
+        setShowScroll(prev => (prev === shouldShow ? prev : shouldShow))
+      } catch {
+        // Silently handle any scroll-related errors
+        setShowScroll(false)
+      }
     }
     checkScrollTop()
     window.addEventListener('scroll', checkScrollTop, { passive: true })
