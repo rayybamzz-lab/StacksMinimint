@@ -25,16 +25,57 @@ export function Modal({ isOpen, onClose, title, children, size = 'medium' }) {
     if (!isOpen) return
 
     const previousActiveElement = document.activeElement
+    const modalElement = modalRef.current
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose()
+        return
+      }
+
+      // Focus trap: keep focus within modal on Tab key
+      if (event.key === 'Tab' && modalElement) {
+        const focusableElements = modalElement.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+        const firstElement = focusableElements[0]
+        const lastElement = focusableElements[focusableElements.length - 1]
+
+        if (focusableElements.length === 0) {
+          event.preventDefault()
+          return
+        }
+
+        if (event.shiftKey) {
+          if (document.activeElement === firstElement || document.activeElement === modalElement) {
+            event.preventDefault()
+            lastElement.focus()
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            event.preventDefault()
+            firstElement.focus()
+          }
+        }
       }
     }
 
     const { overflow } = document.body.style
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', handleKeyDown)
-    modalRef.current?.focus()
+
+    // Focus the modal or first focusable element
+    requestAnimationFrame(() => {
+      const focusableElements = modalElement?.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      )
+      if (focusableElements && focusableElements.length > 0) {
+        focusableElements[0].focus()
+      } else {
+        modalElement?.focus()
+      }
+    })
+
     return () => {
       document.body.style.overflow = overflow
       window.removeEventListener('keydown', handleKeyDown)
