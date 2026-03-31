@@ -11,6 +11,13 @@ import { useCallback, useEffect, useState } from 'react'
 export function useLocalStorage(key, initialValue) {
   const hasValidKey = typeof key === 'string' && key.length > 0
 
+  // Validate key format (warn for potentially problematic keys)
+  if (hasValidKey && (key.includes(' ') || key.length > 256)) {
+    console.warn(
+      `useLocalStorage: Key "${key}" contains spaces or exceeds 256 characters. This may cause issues.`
+    )
+  }
+
   // Get stored value or use initial
   const [storedValue, setStoredValue] = useState(() => {
     try {
