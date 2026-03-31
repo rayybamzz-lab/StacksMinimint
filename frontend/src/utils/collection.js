@@ -307,8 +307,19 @@ export function createSubmissionRecord({ txId, tokenURI, address }) {
 
 /**
  * Generates a deterministic color palette based on a seed string.
- * @param {string} seed - The seed string for hashing.
- * @returns {Object} The accent color object.
+ * 
+ * Uses a simple hash function to convert the seed into HSL color values,
+ * ensuring the same seed always produces the same color palette.
+ * Useful for generating consistent visual accents for NFT cards.
+ * 
+ * @param {string} seed - The seed string for hashing. Defaults to 'minimint' if empty.
+ * @returns {{ primary: string, secondary: string, glow: string }} The accent color object
+ *   with primary, secondary, and glow color values in HSL/HSLA format.
+ * 
+ * @example
+ * // Generate colors for a card
+ * const accent = getCardAccent('my-nft-id-123');
+ * // Returns: { primary: 'hsl(234 72% 58%)', secondary: 'hsl(276 78% 64%)', glow: 'hsla(234 72% 58% / 0.25)' }
  */
 export function getCardAccent(seed) {
   const input = String(seed || 'minimint')
