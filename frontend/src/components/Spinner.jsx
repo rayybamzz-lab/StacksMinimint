@@ -9,13 +9,13 @@
 import PropTypes from 'prop-types'
 import './Spinner.css'
 
-export function Spinner({ size = 'medium', tone = 'primary', className = '' }) {
+export function Spinner({ size = 'medium', tone = 'primary', className = '', 'aria-label': ariaLabel = 'Loading' }) {
   return (
     <span
       className={`spinner spinner--${size} spinner--${tone} ${className}`}
       role="status"
       aria-live="polite"
-      aria-label="Loading"
+      aria-label={ariaLabel}
     >
       <span className="spinner__ring" aria-hidden="true"></span>
     </span>
@@ -25,5 +25,6 @@ export function Spinner({ size = 'medium', tone = 'primary', className = '' }) {
 Spinner.propTypes = {
   size: PropTypes.oneOf(['small', 'medium', 'large']),
   tone: PropTypes.oneOf(['primary', 'white', 'success']),
-  className: PropTypes.string
+  className: PropTypes.string,
+  'aria-label': PropTypes.string
 }
