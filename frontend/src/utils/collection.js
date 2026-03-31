@@ -31,17 +31,25 @@ export function formatSTX(microstx) {
 
 /**
  * Formats a Stacks address for display by truncating the middle.
- * @param {string} address - The full Stacks address.
+ * @param {string|number} address - The full Stacks address.
  * @param {number} [start=5] - Number of characters to show at the start.
  * @param {number} [end=5] - Number of characters to show at the end.
- * @returns {string} The truncated address.
+ * @returns {string} The truncated address or empty string for invalid input.
  */
 export function formatAddress(address, start = 5, end = 5) {
-  if (!address || typeof address !== 'string') return ''
-  const normalizedAddress = address.trim()
-  if (!normalizedAddress) return ''
+  // Handle null, undefined, or empty string
+  if (address === null || address === undefined) return ''
+  
+  // Convert numbers to string for handling
+  const addressStr = typeof address === 'number' ? String(address) : address
+  
+  // Validate string type and non-empty
+  if (typeof addressStr !== 'string' || addressStr.trim() === '') return ''
+  
+  const normalizedAddress = addressStr.trim()
   const safeStart = Number.isInteger(start) && start >= 0 ? start : 5
   const safeEnd = Number.isInteger(end) && end >= 0 ? end : 5
+  
   if (normalizedAddress.length <= safeStart + safeEnd + 3) return normalizedAddress
   if (safeEnd === 0) return `${normalizedAddress.slice(0, safeStart)}...`
   return `${normalizedAddress.slice(0, safeStart)}...${normalizedAddress.slice(-safeEnd)}`
