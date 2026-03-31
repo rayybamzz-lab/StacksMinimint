@@ -74,6 +74,7 @@ export function useStacksContract(address) {
       }));
     } catch (fetchError) {
       console.warn('Failed to fetch contract info:', fetchError);
+      setError('Unable to load contract data. Please check your connection and try again.');
     }
   }, [address, stacksNetwork]);
 
