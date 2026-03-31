@@ -47,19 +47,19 @@ export function useToast() {
     return id
   }, [removeToast])
 
-  const success = useCallback((message, duration) => {
+  const success = useCallback((message, duration = 5000) => {
     return addToast(message, 'success', duration)
   }, [addToast])
 
-  const error = useCallback((message, duration) => {
+  const error = useCallback((message, duration = 5000) => {
     return addToast(message, 'error', duration)
   }, [addToast])
 
-  const warning = useCallback((message, duration) => {
+  const warning = useCallback((message, duration = 5000) => {
     return addToast(message, 'warning', duration)
   }, [addToast])
 
-  const info = useCallback((message, duration) => {
+  const info = useCallback((message, duration = 5000) => {
     return addToast(message, 'info', duration)
   }, [addToast])
 
