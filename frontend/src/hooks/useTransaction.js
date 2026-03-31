@@ -39,9 +39,16 @@ export function useTransactionStatus(txId) {
         signal: controller.signal
       });
       if (!response.ok) {
-        throw new Error('Failed to fetch transaction status');
+        throw new Error(`Failed to fetch transaction status: ${response.status} ${response.statusText}`);
+      }
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        throw new Error('Received non-JSON response from transaction API');
       }
       const data = await response.json();
+      if (!data || typeof data.tx_status !== 'string') {
+        throw new Error('Invalid transaction status format in response');
+      }
       setStatus(data.tx_status);
     } catch (err) {
       if (err.name === 'AbortError') {
