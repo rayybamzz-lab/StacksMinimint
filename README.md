@@ -160,6 +160,22 @@ Ensure the `CONTRACT_ADDRESS` in your constants matches your deployed Testnet co
 
 ---
 
+## 🛠️ Troubleshooting
+
+### Wallet Connection Issues
+- **Problem**: "Wallet not detected" or connection fails.
+- **Solution**: Ensure your Leather or Xverse extension is unlocked and set to the correct network (Mainnet/Testnet) matching the frontend configuration.
+
+### Contract Interaction Errors
+- **Problem**: "Post-condition failed" during minting.
+- **Solution**: Verify you have sufficient STX for both the mint fee and transaction fees. Check the `MINT_FEE` constant in `frontend/src/constants/index.js`.
+
+### Deployment Errors
+- **Problem**: `clarinet deploy` fails on Testnet.
+- **Solution**: Ensure you have enough Testnet STX in your deployment account and that your `Clarinet.toml` settings are correct for the target network.
+
+---
+
 ## 🤝 Contributing
 
 We welcome contributions! Please see our [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed guidelines on our workflow and code standards.
