@@ -61,34 +61,37 @@ export function useStacksContract(address) {
         network: stacksNetwork,
         senderAddress: address || CONTRACT_ADDRESS,
       });
-      const lastTokenId = response?.type === 7 || response?.type === 8
-        ? cvToValue(response.value)
-        : cvToValue(response);
+
+      const lastTokenId = cvToValue(response?.value || response);
       const totalSupply = parseUint(lastTokenId);
 
       setContractInfo(prev => ({
         ...prev,
         totalSupply,
-        maxSupply: MAX_SUPPLY,
-        mintFee: MINT_FEE,
       }));
     } catch (fetchError) {
-      console.warn('Failed to fetch contract info:', fetchError);
+      console.warn('[Contract] Failed to fetch supply:', fetchError);
     }
   }, [address, stacksNetwork]);
 
   useEffect(() => {
     fetchContractInfo();
+    const timer = setInterval(fetchContractInfo, 30000); // Polling every 30s
+    return () => clearInterval(timer);
   }, [fetchContractInfo]);
 
-  const mint = useCallback(async (tokenURI) => {
-    if (!userSession.isUserSignedIn()) {
-      setError('Please connect your wallet');
-      return null;
-    }
+  const validateRequest = useCallback((tokenURI) => {
+    if (!userSession.isUserSignedIn()) return 'Please connect your wallet';
+    if (!address) return 'Wallet address is unavailable';
+    const validation = validateTokenURI(tokenURI);
+    if (!validation.isValid) return validation.helper;
+    return null;
+  }, [address]);
 
-    if (!address) {
-      setError('Wallet address is unavailable. Reconnect and try again.');
+  const mint = useCallback(async (tokenURI) => {
+    const validationError = validateRequest(tokenURI);
+    if (validationError) {
+      setError(validationError);
       return null;
     }
 
@@ -96,14 +99,7 @@ export function useStacksContract(address) {
     setError(null);
 
     try {
-      const normalizedTokenURI = String(tokenURI || '').trim();
-      const validation = validateTokenURI(normalizedTokenURI);
-      if (!validation.isValid) {
-        setError(validation.helper);
-        setIsLoading(false);
-        return null;
-      }
-      // Post-condition: User transfers 0.001 STX
+      const normalizedTokenURI = String(tokenURI).trim();
       const postCondition = Pc.principal(address).willSendEq(MINT_FEE);
 
       return new Promise((resolve) => {
@@ -116,14 +112,11 @@ export function useStacksContract(address) {
           postConditionMode: PostConditionMode.Deny,
           network: stacksNetwork,
           onFinish: (data) => {
-            fetchContractInfo();
             setIsLoading(false);
+            fetchContractInfo();
             resolve({
               txId: data.txId,
               tokenId: data?.tokenId ?? null,
-              tokenURI: normalizedTokenURI,
-              to: address,
-              minter: address,
               timestamp: Math.floor(Date.now() / 1000)
             });
           },
@@ -135,17 +128,17 @@ export function useStacksContract(address) {
         });
       });
     } catch (err) {
-      console.error('Minting error:', err);
       setError(err.message || 'Minting failed');
       setIsLoading(false);
       return null;
     }
-  }, [address, fetchContractInfo, stacksNetwork]);
+  }, [address, fetchContractInfo, stacksNetwork, validateRequest]);
 
   return {
     mint,
     isLoading,
     error,
+    clearError: () => setError(null),
     contractInfo,
     refetch: fetchContractInfo
   };
