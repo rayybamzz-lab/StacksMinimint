@@ -6,10 +6,11 @@
  * 
  * @module Spinner
  */
+import { memo } from 'react'
 import PropTypes from 'prop-types'
 import './Spinner.css'
 
-export function Spinner({ size = 'medium', tone = 'primary', className = '' }) {
+export const Spinner = memo(function Spinner({ size = 'medium', tone = 'primary', className = '' }) {
   return (
     <span
       className={`spinner spinner--${size} spinner--${tone} ${className}`}
@@ -20,7 +21,7 @@ export function Spinner({ size = 'medium', tone = 'primary', className = '' }) {
       <span className="spinner__ring" aria-hidden="true"></span>
     </span>
   )
-}
+})
 
 Spinner.propTypes = {
   size: PropTypes.oneOf(['small', 'medium', 'large']),

@@ -7,10 +7,11 @@
  * @module Badge
  */
 
+import { memo } from 'react'
 import PropTypes from 'prop-types'
 import './Badge.css'
 
-export function Badge({ 
+export const Badge = memo(function Badge({ 
   children, 
   variant = 'default', 
   size = 'medium',
@@ -23,7 +24,7 @@ export function Badge({
       {children}
     </span>
   )
-}
+})
 
 Badge.propTypes = {
   children: PropTypes.node.isRequired,
