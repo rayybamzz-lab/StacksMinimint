@@ -4,15 +4,21 @@
   color-scheme: dark;
   --bg: #060816;
   --bg-soft: #0f172a;
-  --surface: rgba(15, 23, 42, 0.72);
-  --surface-strong: rgba(8, 11, 23, 0.92);
-  --border: rgba(148, 163, 184, 0.14);
+  --surface: rgba(15, 23, 42, 0.65);
+  --surface-strong: rgba(8, 11, 23, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --border: rgba(148, 163, 184, 0.12);
   --text: #f8fafc;
   --text-soft: #cbd5e1;
   --text-muted: #94a3b8;
   --accent: #8b5cf6;
+  --accent-glow: rgba(139, 92, 246, 0.35);
   --accent-strong: #6366f1;
   --accent-warm: #ec4899;
+  --font-main: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  --radius-lg: 1.25rem;
+  --radius-md: 0.75rem;
 }
 
 *,
@@ -31,7 +37,7 @@ html {
 }
 
 body {
-  font-family: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  font-family: var(--font-main);
   background:
     radial-gradient(circle at top left, rgba(99, 102, 241, 0.14), transparent 28%),
     radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.12), transparent 26%),
