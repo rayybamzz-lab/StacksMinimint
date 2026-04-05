@@ -9,6 +9,7 @@
 
 import { useCallback } from 'react'
 import PropTypes from 'prop-types'
+import { motion } from 'framer-motion'
 import { useClipboard } from '../hooks'
 import './Header.css'
 
@@ -35,7 +36,9 @@ export function Header({ account, onConnect, onDisconnect, isConnecting }) {
         {account ? (
           <>
             <span className="header__chain">{chainName}</span>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               type="button"
               className="header__address-wrapper"
               onClick={handleCopy}
@@ -46,18 +49,22 @@ export function Header({ account, onConnect, onDisconnect, isConnecting }) {
               <span className="header__address" aria-hidden="true">{formatAddress(account)}</span>
               <span className="header__copy-hint" aria-hidden="true">Copy</span>
               {copied && <span className="header__copied-toast" role="status" aria-live="polite">Copied!</span>}
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               type="button"
               className="header__btn header__btn--disconnect"
               onClick={onDisconnect}
               aria-label="Disconnect wallet"
             >
               Disconnect
-            </button>
+            </motion.button>
           </>
         ) : (
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             type="button"
             className="header__btn header__btn--connect"
             onClick={onConnect}
@@ -67,7 +74,7 @@ export function Header({ account, onConnect, onDisconnect, isConnecting }) {
             aria-label={isConnecting ? 'Connecting wallet' : 'Connect wallet'}
           >
             {isConnecting ? 'Connecting...' : 'Connect Wallet'}
-          </button>
+          </motion.button>
         )}
       </div>
     </header>

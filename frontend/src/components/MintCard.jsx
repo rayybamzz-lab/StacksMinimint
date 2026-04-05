@@ -9,6 +9,7 @@
 
 import { useState, useCallback } from 'react'
 import PropTypes from 'prop-types'
+import { motion } from 'framer-motion'
 import './MintCard.css'
 import { Spinner } from './Spinner'
 import { getExplorerUrl } from '../contract'
@@ -135,7 +136,9 @@ export function MintCard({
       {!isConnected ? (
         <div className="mint-card__connect">
           <p>Connect a Stacks wallet to start minting</p>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             type="button"
             className="mint-card__btn"
             onClick={onConnect}
@@ -144,7 +147,7 @@ export function MintCard({
             disabled={isConnecting}
           >
             {isConnecting ? 'Connecting...' : 'Connect Wallet'}
-          </button>
+          </motion.button>
         </div>
       ) : (
         <form className="mint-card__form" onSubmit={handleMint} aria-busy={isMinting}>
@@ -182,7 +185,9 @@ export function MintCard({
             </div>
           </div>
 
-          <button
+          <motion.button
+            whileHover={!isTokenUriValid || isMinting || isSoldOut || walletLimitReached || contractInfo?.isPaused ? {} : { scale: 1.05 }}
+            whileTap={!isTokenUriValid || isMinting || isSoldOut || walletLimitReached || contractInfo?.isPaused ? {} : { scale: 0.95 }}
             type="submit"
             className="mint-card__btn mint-card__btn--primary"
             disabled={
@@ -205,7 +210,7 @@ export function MintCard({
             ) : (
               `Mint for ${formatSTX(contractInfo?.mintFee)} STX`
             )}
-          </button>
+          </motion.button>
 
           <p id="mintActionMessage" className="mint-card__helper" aria-live="polite">
             {mintActionMessage}
