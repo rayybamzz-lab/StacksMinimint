@@ -64,6 +64,7 @@ function App() {
           onConnect={connect}
           onDisconnect={disconnect}
           isConnecting={isConnecting}
+          showToast={showToast}
         />
 
         <main className="main" id="main-content">

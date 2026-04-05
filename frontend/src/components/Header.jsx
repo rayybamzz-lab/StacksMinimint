@@ -17,13 +17,18 @@ import logo from '../assets/logo.png'
 import { formatAddress } from '../utils/collection'
 import { NETWORK } from '../constants'
 
-export function Header({ account, onConnect, onDisconnect, isConnecting }) {
+export function Header({ account, onConnect, onDisconnect, isConnecting, showToast }) {
   const { copied, copy } = useClipboard()
   const chainName = NETWORK === 'mainnet' ? 'Stacks Mainnet' : 'Stacks Testnet'
 
   const handleCopy = useCallback(() => {
-    if (account) copy(account)
-  }, [account, copy])
+    if (account) {
+      copy(account)
+      if (showToast) {
+        showToast('Wallet address copied to clipboard!', 'success')
+      }
+    }
+  }, [account, copy, showToast])
 
   return (
     <header className="header">
@@ -85,5 +90,6 @@ Header.propTypes = {
   account: PropTypes.string,
   onConnect: PropTypes.func.isRequired,
   onDisconnect: PropTypes.func.isRequired,
-  isConnecting: PropTypes.bool
+  isConnecting: PropTypes.bool,
+  showToast: PropTypes.func
 }
