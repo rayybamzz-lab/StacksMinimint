@@ -190,6 +190,7 @@ export function MintCard({
             whileTap={!isTokenUriValid || isMinting || isSoldOut || walletLimitReached || contractInfo?.isPaused ? {} : { scale: 0.95 }}
             type="submit"
             className="mint-card__btn mint-card__btn--primary"
+            aria-label={isMinting ? 'Minting NFT, please wait' : `Mint NFT for ${formatSTX(contractInfo?.mintFee)} STX`}
             disabled={
               !isTokenUriValid ||
               isMinting || 
@@ -200,8 +201,8 @@ export function MintCard({
           >
             {isMinting ? (
               <>
-                <Spinner size="small" tone="white" className="mint-card__spinner" />
-                Minting...
+                <Spinner size="small" tone="white" className="mint-card__spinner" aria-hidden="true" />
+                <span>Minting...</span>
               </>
             ) : isSoldOut ? (
               'Sold Out'

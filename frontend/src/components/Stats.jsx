@@ -130,13 +130,21 @@ export function Stats({ contractInfo, isLoading, isConnected = false, recentActi
       </div>
 
       <ul className="stats__grid" aria-label="Collection metrics">
-        {stats.map((stat) => (
-          <li key={stat.label} className="stat-card">
-            <span className="stat-card__label">{stat.label}</span>
-            <span className="stat-card__value">{stat.value}</span>
-            <p className="stat-card__detail">{stat.detail}</p>
-          </li>
-        ))}
+        {stats.map((stat, index) => {
+          const labelId = `stat-label-${index}`
+          const valueId = `stat-value-${index}`
+          return (
+            <li
+              key={stat.label}
+              className="stat-card"
+              aria-labelledby={`${labelId} ${valueId}`}
+            >
+              <span className="stat-card__label" id={labelId}>{stat.label}</span>
+              <span className="stat-card__value" id={valueId}>{stat.value}</span>
+              <p className="stat-card__detail">{stat.detail}</p>
+            </li>
+          )
+        })}
       </ul>
 
       <p className="stats__footnote">

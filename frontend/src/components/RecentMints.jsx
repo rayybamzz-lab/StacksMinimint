@@ -69,19 +69,27 @@ export function RecentMints({ items = [] }) {
             ? 'View submitted transaction on Explorer'
             : `View transaction for token #${mint.tokenId} on Explorer`
           const mintKey = txId || `${mint.tokenId ?? 'pending'}-${mint.timestamp}`
-          return (
-            <div key={mintKey} className="mint-item" role="listitem">
-              <div className="mint-item__avatar">
+            <div
+              key={mintKey}
+              className="mint-item"
+              role="listitem"
+              aria-label={`NFt ${tokenLabel} minted by ${minterAddress}`}
+            >
+              <div className="mint-item__avatar" aria-hidden="true">
                 <span>{tokenLabel}</span>
               </div>
               <div className="mint-item__info">
                 <span className="mint-item__address">
-                  <span title={minterAddress}>
+                  <span title={minterAddress} aria-label={`Minter: ${minterAddress}`}>
                     {formatAddress(minterAddress)}
                   </span>
                 </span>
                 <span className="mint-item__time">
-                  <time dateTime={new Date(timestampMs).toISOString()} title={formatExactTime(timestampMs)}>
+                  <time
+                    dateTime={new Date(timestampMs).toISOString()}
+                    title={formatExactTime(timestampMs)}
+                    aria-label={`Minted ${formatRelativeTime(timestampMs)}`}
+                  >
                     {formatRelativeTime(timestampMs)}
                   </time>
                 </span>
@@ -92,17 +100,16 @@ export function RecentMints({ items = [] }) {
                     href={getExplorerUrl(txId)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={explorerLabel}
+                    aria-label={`${explorerLabel} (opens in a new tab)`}
                     title={txId}
                   >
                     {receiptLabel}
                   </a>
                 ) : (
-                  <span aria-live="polite">Pending</span>
+                  <span aria-live="polite" role="status">Pending</span>
                 )}
               </div>
             </div>
-          )
         })}
       </div>
     </section>
