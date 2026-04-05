@@ -125,6 +125,33 @@ npm run frontend:check
 
 ---
 
+## 🌐 Stacks Testnet Setup
+
+To test the application on the Stacks Testnet, follow these steps:
+
+### 1. Configure the Frontend
+Update `frontend/src/constants/index.js` to point to the Testnet network:
+
+```javascript
+export const NETWORK = 'testnet' // Default is 'mainnet' or 'devnet'
+```
+
+### 2. Get Testnet STX
+You will need Testnet STX to pay for transaction fees and minting:
+- Visit the [Stacks Explorer Faucet](https://explorer.hiro.so/sandbox/faucet?chain=testnet)
+- Connect your wallet and request STX.
+
+### 3. Deploy Contracts
+If you are deploying your own version of the contracts to Testnet:
+```bash
+clarinet deploy --testnet
+```
+
+### 4. Update Contract Addresses
+Ensure the `CONTRACT_ADDRESS` in your constants matches your deployed Testnet contract address.
+
+---
+
 ## 📜 Contract Details
 
 - **Blockchain**: Stacks (Layer 2 for Bitcoin)
