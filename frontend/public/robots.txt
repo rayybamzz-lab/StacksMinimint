@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
 
-Sitemap: https://minimint.stacks.sh/sitemap.xml
+Sitemap: https://minimint.stacks.co/sitemap.xml
