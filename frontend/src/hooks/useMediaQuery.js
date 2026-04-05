@@ -1,9 +1,9 @@
 /**
  * useMediaQuery hook for responsive design and feature detection.
- * 
+ *
  * Provides a way to track CSS media query matches with proper
  * browser compatibility and SSR support. Includes preset breakpoints.
- * 
+ *
  * @module useMediaQuery
  */
 import { useState, useEffect } from 'react'
@@ -22,7 +22,7 @@ export function useMediaQuery(query) {
     if (typeof window === 'undefined' || !hasValidQuery) return
 
     const mediaQuery = window.matchMedia(query)
-    
+
     const handler = (event) => {
       setMatches(event.matches)
     }

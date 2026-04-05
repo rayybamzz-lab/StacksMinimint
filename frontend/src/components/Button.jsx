@@ -1,8 +1,8 @@
 /**
  * Button component for consistent interaction patterns.
- * 
+ *
  * Supports various variants, sizes, and states with framer-motion animations.
- * 
+ *
  * @module Button
  */
 
@@ -10,17 +10,17 @@ import PropTypes from 'prop-types'
 import { motion } from 'framer-motion'
 import './Button.css'
 
-export function Button({ 
-  children, 
-  variant = 'primary', 
-  size = 'medium', 
+export function Button({
+  children,
+  variant = 'primary',
+  size = 'medium',
   isLoading = false,
   isDisabled = false,
   onClick,
   type = 'button',
   className = '',
   icon,
-  ...props 
+  ...props
 }) {
   const isDisabledOrLoading = isDisabled || isLoading
 

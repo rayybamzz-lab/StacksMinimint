@@ -1,6 +1,6 @@
 /**
  * Application entry point.
- * 
+ *
  * Renders the React application with theme context provider
  * and strict mode enabled for development best practices.
  */

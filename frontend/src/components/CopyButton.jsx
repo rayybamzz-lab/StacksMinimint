@@ -1,9 +1,9 @@
 /**
  * CopyButton component for copying text to clipboard with visual feedback.
- * 
+ *
  * Provides a user-friendly way to copy text values with automatic
  * success indication. Handles clipboard API interactions and error states.
- * 
+ *
  * @module CopyButton
  */
 

@@ -1,6 +1,6 @@
 /**
  * Components barrel export file.
- * 
+ *
  * Centralizes all component exports for clean imports
  * throughout the application.
  */

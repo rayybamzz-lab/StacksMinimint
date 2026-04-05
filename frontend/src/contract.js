@@ -1,9 +1,9 @@
 /**
  * Contract utility functions for Stacks blockchain interaction.
- * 
+ *
  * Provides helpers for generating explorer URLs for transactions,
  * tokens, and addresses. Re-exports contract configuration from constants.
- * 
+ *
  * @module contract
  */
 

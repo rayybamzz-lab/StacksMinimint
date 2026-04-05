@@ -1,9 +1,9 @@
 /**
  * Badge component for displaying status indicators and labels.
- * 
+ *
  * Supports multiple variants (default, primary, success, warning, danger, info)
  * and sizes (small, medium, large). Can optionally display a dot indicator.
- * 
+ *
  * @module Badge
  */
 
@@ -11,12 +11,12 @@ import { memo } from 'react'
 import PropTypes from 'prop-types'
 import './Badge.css'
 
-export const Badge = memo(function Badge({ 
-  children, 
-  variant = 'default', 
+export const Badge = memo(function Badge({
+  children,
+  variant = 'default',
   size = 'medium',
   dot = false,
-  className = '' 
+  className = ''
 }) {
   return (
     <span className={`badge badge--${variant} badge--${size} ${className}`}>

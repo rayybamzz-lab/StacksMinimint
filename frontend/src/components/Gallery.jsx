@@ -1,13 +1,14 @@
 /**
  * Gallery component for displaying and browsing the NFT collection.
- * 
+ *
  * Features include grid/list view modes, search functionality, and a detail modal.
  * Uses mock data for demonstration and integrates with the Stacks explorer.
- * 
+ *
  * @module Gallery
  */
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { CardSkeleton } from './LoadingSkeleton'
 import './Gallery.css'
 import { getTokenExplorerUrl } from '../contract'
 import { formatAddress } from '../utils/collection'
@@ -128,14 +129,8 @@ export function Gallery() {
           <h2 className="gallery__title">Collection Gallery</h2>
         </div>
         <div className={`gallery__grid gallery__grid--${safeViewMode}`}>
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="nft-card nft-card--skeleton">
-              <div className="skeleton skeleton--image"></div>
-              <div className="nft-card__info">
-                <div className="skeleton skeleton--title"></div>
-                <div className="skeleton skeleton--owner"></div>
-              </div>
-            </div>
+          {[...Array(6)].map((_, i) => (
+            <CardSkeleton key={i} />
           ))}
         </div>
       </section>

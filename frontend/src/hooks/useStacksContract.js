@@ -1,10 +1,10 @@
 /**
  * useStacksContract hook for interacting with the StacksMinimint smart contract.
- * 
+ *
  * Provides contract read operations (total supply, mint fee) and write
  * operations (mint NFT). Handles wallet connection requirements and
  * post-condition validation for secure transactions.
- * 
+ *
  * @module useStacksContract
  */
 import { useState, useCallback, useEffect } from 'react';

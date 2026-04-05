@@ -1,6 +1,6 @@
 /**
  * Hooks barrel export file.
- * 
+ *
  * Centralizes all custom hook exports for clean imports
  * throughout the application.
  */

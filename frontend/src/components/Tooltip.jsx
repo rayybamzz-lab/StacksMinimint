@@ -1,9 +1,9 @@
 /**
  * Tooltip component for displaying contextual information on hover or focus.
- * 
+ *
  * Supports configurable positioning (top, bottom, left, right) and delay.
  * Includes proper ARIA attributes for screen reader accessibility.
- * 
+ *
  * @module Tooltip
  */
 
@@ -37,7 +37,7 @@ export function Tooltip({ children, content, position = 'top', delay = 300 }) {
   }, [])
 
   return (
-    <div 
+    <div
       className="tooltip-wrapper"
       onMouseEnter={showTooltip}
       onMouseLeave={hideTooltip}

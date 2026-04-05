@@ -1,18 +1,18 @@
 /**
  * Card component for containing and presenting content with various styles.
- * 
+ *
  * Provides a flexible container with support for clickable behavior,
  * hover effects, and multiple visual variants. Includes CardHeader,
  * CardBody, and CardFooter sub-components for structured layouts.
- * 
+ *
  * @module Card
  */
 
 import PropTypes from 'prop-types'
 import './Card.css'
 
-export function Card({ 
-  children, 
+export function Card({
+  children,
   variant = 'default',
   padding = 'medium',
   hover = false,
@@ -29,7 +29,7 @@ export function Card({
   }
 
   return (
-    <div 
+    <div
       className={`card card--${variant} card--padding-${padding} ${hover ? 'card--hover' : ''} ${onClick ? 'card--clickable' : ''} ${className}`}
       onClick={onClick}
       onKeyDown={handleKeyDown}

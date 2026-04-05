@@ -1,9 +1,9 @@
 /**
  * Toast component for displaying transient notification messages.
- * 
+ *
  * Supports multiple types (success, error, warning, info) with appropriate
  * icons and ARIA live regions for accessibility. Includes optional dismiss button.
- * 
+ *
  * @module Toast
  */
 

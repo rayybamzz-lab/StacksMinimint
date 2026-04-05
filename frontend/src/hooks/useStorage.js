@@ -1,9 +1,9 @@
 /**
  * useStorage hooks for persistent state management.
- * 
+ *
  * Provides useLocalStorage and useSessionStorage hooks with
  * automatic JSON serialization, SSR support, and cross-tab synchronization.
- * 
+ *
  * @module useStorage
  */
 import { useCallback, useEffect, useState } from 'react'

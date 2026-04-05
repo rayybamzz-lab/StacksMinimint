@@ -1,9 +1,9 @@
 /**
  * Stats component for displaying collection metrics and progress.
- * 
+ *
  * Shows minted count, remaining supply, mint price, and wallet caps.
  * Includes a progress bar and collection state indicator.
- * 
+ *
  * @module Stats
  */
 

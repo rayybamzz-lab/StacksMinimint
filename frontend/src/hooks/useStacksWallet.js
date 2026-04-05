@@ -1,10 +1,10 @@
 /**
  * useStacksWallet hook for managing wallet connection state.
- * 
+ *
  * Handles wallet connection/disconnection using @stacks/connect,
  * retrieves user address, and provides network configuration.
  * Supports both mainnet and testnet environments.
- * 
+ *
  * @module useStacksWallet
  */
 import { useState, useEffect, useCallback } from 'react';

@@ -1,9 +1,9 @@
 /**
  * ErrorBoundary component for catching JavaScript errors in child components.
- * 
+ *
  * Implements React's Error Boundary lifecycle methods to display a fallback UI
  * when an error occurs in the component tree. Logs errors to console for debugging.
- * 
+ *
  * @module ErrorBoundary
  */
 

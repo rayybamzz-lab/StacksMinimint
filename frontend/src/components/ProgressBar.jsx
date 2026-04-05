@@ -1,9 +1,9 @@
 /**
  * ProgressBar component for visualizing completion percentage.
- * 
+ *
  * Supports customizable colors, sizes, and optional percentage labels.
  * Includes proper ARIA attributes for accessibility.
- * 
+ *
  * @module ProgressBar
  */
 
@@ -19,7 +19,7 @@ export const ProgressBar = memo(function ProgressBar({ value, max = 100, showLab
   return (
     <div className={`progress progress--${size}`}>
       <div className="progress__bar">
-        <div 
+        <div
           className={`progress__fill progress__fill--${color}`}
           style={{ width: `${percentage}%` }}
           role="progressbar"

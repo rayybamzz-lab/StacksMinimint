@@ -1,9 +1,9 @@
 /**
  * Application constants and configuration.
- * 
+ *
  * Defines contract addresses, network settings, mint fees, and
  * function names used throughout the StacksMinimint frontend.
- * 
+ *
  * @module constants
  */
 import {

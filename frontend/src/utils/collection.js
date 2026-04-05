@@ -1,9 +1,9 @@
 /**
  * Collection utility functions for formatting and validation.
- * 
+ *
  * Provides helpers for STX formatting, address truncation, time formatting,
  * metadata URI validation, and card accent color generation.
- * 
+ *
  * @module collection
  */
 /**

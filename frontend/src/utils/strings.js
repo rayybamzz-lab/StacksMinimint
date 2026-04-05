@@ -1,9 +1,9 @@
 /**
  * String utility functions for formatting and validation.
- * 
+ *
  * Provides helpers for address truncation, string capitalization,
  * and Stacks address validation.
- * 
+ *
  * @module strings
  */
 /**
@@ -25,7 +25,7 @@ export function truncateAddress(address, startChars = 4, endChars = 4) {
 
 /**
  * Capitalizes the first letter of a string.
- * @param {string} str 
+ * @param {string} str
  * @returns {string}
  */
 export function capitalize(str) {
@@ -37,7 +37,7 @@ export function capitalize(str) {
 /**
  * Validates if a string is a properly formatted Stacks address.
  * Matches both Mainnet (SP...) and Testnet (ST...) addresses.
- * @param {string} address 
+ * @param {string} address
  * @returns {boolean}
  */
 export function isValidStacksAddress(address) {

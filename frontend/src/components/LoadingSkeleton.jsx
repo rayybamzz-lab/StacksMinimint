@@ -1,9 +1,9 @@
 /**
  * LoadingSkeleton component for displaying placeholder content during loading states.
- * 
+ *
  * Provides various skeleton variants (text, title, image, avatar) with
  * customizable dimensions. Includes preset layouts for cards and list items.
- * 
+ *
  * @module LoadingSkeleton
  */
 

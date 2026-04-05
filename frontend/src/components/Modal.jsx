@@ -1,9 +1,9 @@
 /**
  * Modal component for displaying overlay dialogs with focus management.
- * 
+ *
  * Handles keyboard navigation (Escape to close), focus trapping, and
  * body scroll locking. Supports customizable sizes and optional titles.
- * 
+ *
  * @module Modal
  */
 
@@ -47,8 +47,8 @@ export function Modal({ isOpen, onClose, title, children, size = 'medium' }) {
   if (!isOpen) return null
 
   return (
-    <div 
-      className="modal-overlay" 
+    <div
+      className="modal-overlay"
       onClick={handleOverlayClick}
       role="dialog"
       aria-modal="true"
@@ -58,9 +58,9 @@ export function Modal({ isOpen, onClose, title, children, size = 'medium' }) {
       <div ref={modalRef} className={`modal modal--${size}`} tabIndex={-1}>
         <div className="modal__header">
           {title && <h2 id={titleId} className="modal__title">{title}</h2>}
-          <button 
+          <button
             type="button"
-            className="modal__close" 
+            className="modal__close"
             onClick={onClose}
             aria-label="Close modal"
           >

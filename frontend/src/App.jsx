@@ -1,21 +1,21 @@
 /**
  * Main application component for StacksMinimint.
- * 
+ *
  * Manages wallet connection state, contract interactions, and coordinates
  * between child components for the minting experience.
- * 
+ *
  * @module App
  */
 
 import { useState, useEffect } from 'react'
 import { useWallet, useContract, useToast } from './hooks'
-import { 
-  Header, 
-  MintCard, 
-  Stats, 
-  RecentMints, 
-  Gallery, 
-  Footer, 
+import {
+  Header,
+  MintCard,
+  Stats,
+  RecentMints,
+  Gallery,
+  Footer,
   ErrorBoundary,
   Toast
 } from './components'

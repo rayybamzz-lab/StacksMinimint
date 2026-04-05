@@ -1,9 +1,9 @@
 /**
  * MintCard component for the primary NFT minting interface.
- * 
+ *
  * Handles token URI validation, mint fee display, supply tracking, and
  * wallet connection requirements. Provides real-time feedback on mint status.
- * 
+ *
  * @module MintCard
  */
 
@@ -15,9 +15,9 @@ import { Spinner } from './Spinner'
 import { getExplorerUrl } from '../contract'
 import { formatSTX, MAX_TOKEN_URI_LENGTH, validateTokenURI } from '../utils/collection'
 
-export function MintCard({ 
-  contractInfo, 
-  onMint, 
+export function MintCard({
+  contractInfo,
+  onMint,
   isConnected,
   isConnecting = false,
   onConnect,
@@ -34,7 +34,7 @@ export function MintCard({
     e.preventDefault()
     const normalizedTokenURI = tokenURI.trim()
     const validation = validateTokenURI(normalizedTokenURI)
-    
+
     if (!validation.isValid) {
       setMintStatus({ type: 'error', message: validation.helper })
       return
@@ -52,16 +52,16 @@ export function MintCard({
         })
         return
       }
-      setMintStatus({ 
-        type: 'success', 
+      setMintStatus({
+        type: 'success',
         message: result.tokenId ? `NFT minted! Token ID: ${result.tokenId}` : 'Mint submitted. Track the transaction below.',
         txId: result.txHash || result.txId
       })
       setTokenURI('')
     } catch (error) {
-      setMintStatus({ 
-        type: 'error', 
-        message: error.message || 'Failed to mint NFT' 
+      setMintStatus({
+        type: 'error',
+        message: error.message || 'Failed to mint NFT'
       })
     } finally {
       setIsMinting(false)
@@ -193,9 +193,9 @@ export function MintCard({
             aria-label={isMinting ? 'Minting NFT, please wait' : `Mint NFT for ${formatSTX(contractInfo?.mintFee)} STX`}
             disabled={
               !isTokenUriValid ||
-              isMinting || 
-              isSoldOut || 
-              walletLimitReached || 
+              isMinting ||
+              isSoldOut ||
+              walletLimitReached ||
               contractInfo?.isPaused
             }
           >

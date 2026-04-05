@@ -1,9 +1,9 @@
 /**
  * RecentMints component displaying the latest minting activity.
- * 
+ *
  * Shows a list of recent NFT mints with timestamps, addresses, and
  * links to explorer transactions. Includes loading and empty states.
- * 
+ *
  * @module RecentMints
  */
 
