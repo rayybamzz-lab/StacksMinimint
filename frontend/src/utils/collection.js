@@ -240,13 +240,13 @@ export function validateTokenURI(value) {
       .slice('ipfs://'.length)
       .trim()
       .replace(/^ipfs\//i, '')
-    if (!ipfsPath || /\s/.test(ipfsPath)) {
+    if (!ipfsPath || /\s/.test(ipfsPath) || ipfsPath.length < 5) {
       return {
         kind,
         isValid: false,
         tone: 'warning',
         label: 'Invalid IPFS URI',
-        helper: 'Provide an ipfs:// URI with a CID or CID path and no spaces.',
+        helper: 'Provide a valid ipfs:// URI with a complete CID or CID path.',
         characterCount
       }
     }
