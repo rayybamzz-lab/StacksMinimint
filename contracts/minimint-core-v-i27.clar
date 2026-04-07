@@ -33,18 +33,31 @@
 
 ;; --- SIP-009 Functions ---
 
+;; @desc get-last-token-id: Returns the ID of the last minted token
+;; @returns (ok uint)
 (define-read-only (get-last-token-id)
   (ok (var-get last-token-id))
 )
 
+;; @desc get-token-uri: Returns the URI for a given token metadata
+;; @param token-id: The unique identifier of the token
+;; @returns (ok (optional string-ascii))
 (define-read-only (get-token-uri (token-id uint))
   (ok (map-get? token-uris token-id))
 )
 
+;; @desc get-owner: Returns the owner of a given token
+;; @param token-id: The unique identifier of the token
+;; @returns (ok (optional principal))
 (define-read-only (get-owner (token-id uint))
   (ok (nft-get-owner? minimint token-id))
 )
 
+;; @desc transfer: Transfer the ownership of a token to a new principal
+;; @param token-id: The unique identifier of the token
+;; @param sender: The principal currently owning the token
+;; @param recipient: The principal receiving the token
+;; @returns (ok bool) or (err uint)
 (define-public (transfer (token-id uint) (sender principal) (recipient principal))
   (begin
     (asserts! (not (var-get is-paused)) ERR-PAUSED)
