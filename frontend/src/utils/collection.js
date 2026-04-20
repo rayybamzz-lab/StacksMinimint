@@ -6,11 +6,12 @@
  * 
  * @module collection
  */
+import { ASCII_PATTERN } from './strings'
+
 /**
  * Maximum character length for a token URI accepted by the contract.
  */
 export const MAX_TOKEN_URI_LENGTH = 256
-const ASCII_PATTERN = /^[\x20-\x7E]*$/
 
 /**
  * Formats a micro-STX amount into a human-readable STX string.

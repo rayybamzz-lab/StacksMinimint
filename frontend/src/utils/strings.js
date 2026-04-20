@@ -6,6 +6,9 @@
  * 
  * @module strings
  */
+
+export const ASCII_PATTERN = /^[\x20-\x7E]*$/;
+
 /**
  * Truncates a Stacks wallet address to a shorter format (e.g., SP12...3456).
  * @param {string} address - The full wallet address.
