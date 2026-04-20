@@ -20,6 +20,7 @@
 
 (define-constant MINT-FEE u1000) ;; 0.001 STX
 (define-constant MAX-SUPPLY u10000)
+(define-constant MAX-URI-LENGTH u256)
 
 (define-non-fungible-token minimint uint)
 
