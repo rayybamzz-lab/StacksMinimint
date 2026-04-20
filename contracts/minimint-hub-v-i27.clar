@@ -14,6 +14,7 @@
 ;; Keep this path pinned to the local v-i27 SIP trait contract for Clarinet compatibility.
 (use-trait nft-trait .sip-009-nft-trait-v-i27.sip-009-nft-trait)
 
+;; --- Error Codes ---
 (define-constant ERR-NOT-AUTHORIZED (err u100))
 (define-constant ERR-NOT-OWNER (err u101))
 (define-constant ERR-NOT-STAKED (err u102))
