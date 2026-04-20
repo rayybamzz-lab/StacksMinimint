@@ -14,6 +14,8 @@ import {
 } from 'stacksminimint-sdk';
 
 const MAINNET_DEPLOYER = 'SP5K2RHMSBH4PAP4PGX77MCVNK1ZEED07CWX9TJT';
+const DEFAULT_CONTRACT_NAME = 'minimint-core-v-i28';
+const DEFAULT_HUB_CONTRACT_NAME = 'minimint-hub-v-i28';
 
 const envNetwork = import.meta.env?.VITE_STX_NETWORK;
 const envMintFee = Number.parseInt(import.meta.env?.VITE_MINT_FEE ?? '', 10);
@@ -24,9 +26,9 @@ export const NETWORK = envNetwork === 'mainnet' || envNetwork === 'testnet'
 
 // Default to the deployed v-i28 contracts and allow env overrides.
 export const CONTRACT_ADDRESS = import.meta.env?.VITE_CONTRACT_ADDRESS || MAINNET_DEPLOYER;
-export const CONTRACT_NAME = import.meta.env?.VITE_CONTRACT_NAME || 'minimint-core-v-i28';
+export const CONTRACT_NAME = import.meta.env?.VITE_CONTRACT_NAME || DEFAULT_CONTRACT_NAME;
 export const HUB_CONTRACT_ADDRESS = import.meta.env?.VITE_HUB_CONTRACT_ADDRESS || MAINNET_DEPLOYER;
-export const HUB_CONTRACT_NAME = import.meta.env?.VITE_HUB_CONTRACT_NAME || 'minimint-hub-v-i28';
+export const HUB_CONTRACT_NAME = import.meta.env?.VITE_HUB_CONTRACT_NAME || DEFAULT_HUB_CONTRACT_NAME;
 
 export const MINT_FEE = Number.isFinite(envMintFee) ? envMintFee : SDK_MINT_FEE; // micro-STX
 
