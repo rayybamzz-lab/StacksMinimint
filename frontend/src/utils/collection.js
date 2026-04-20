@@ -10,6 +10,7 @@
  * Maximum character length for a token URI accepted by the contract.
  */
 export const MAX_TOKEN_URI_LENGTH = 256
+export const IPFS_GATEWAY = 'https://ipfs.io/ipfs/'
 const ASCII_PATTERN = /^[\x20-\x7E]*$/
 
 /**
@@ -157,7 +158,7 @@ export function getMetadataGatewayUrl(uri) {
     if (!path || /\s/.test(path)) {
       return null
     }
-    return `https://ipfs.io/ipfs/${path}`
+    return `${IPFS_GATEWAY}${path}`
   }
 
   if (lowered.startsWith('https://') || lowered.startsWith('http://')) {
