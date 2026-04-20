@@ -37,14 +37,29 @@ function getBaseExplorerUrl(type, identifier) {
   return `${baseUrl}/${type}/${encodeURIComponent(normalizedIdentifier)}?chain=${NETWORK}`;
 }
 
+/**
+ * Generates an explorer URL for a given transaction ID.
+ * @param {string} txId - The transaction ID.
+ * @returns {string} The full explorer URL.
+ */
 export function getExplorerUrl(txId) {
   return getBaseExplorerUrl('txid', txId);
 }
 
+/**
+ * Generates an explorer URL for a given token ID.
+ * @param {string} tokenId - The token ID.
+ * @returns {string} The full explorer URL.
+ */
 export function getTokenExplorerUrl(tokenId) {
   return getBaseExplorerUrl('token', tokenId);
 }
 
+/**
+ * Generates an explorer URL for a given Stacks address.
+ * @param {string} address - The Stacks address.
+ * @returns {string} The full explorer URL.
+ */
 export function getAddressExplorerUrl(address) {
   return getBaseExplorerUrl('address', address);
 }
