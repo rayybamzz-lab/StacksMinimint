@@ -6,6 +6,10 @@
  * 
  * @module strings
  */
+
+export const DEFAULT_TRUNCATE_START = 4;
+export const DEFAULT_TRUNCATE_END = 4;
+
 /**
  * Truncates a Stacks wallet address to a shorter format (e.g., SP12...3456).
  * @param {string} address - The full wallet address.
@@ -13,11 +17,11 @@
  * @param {number} endChars - Number of characters to keep at the end.
  * @returns {string} The truncated address or an empty string if address is invalid.
  */
-export function truncateAddress(address, startChars = 4, endChars = 4) {
+export function truncateAddress(address, startChars = DEFAULT_TRUNCATE_START, endChars = DEFAULT_TRUNCATE_END) {
   if (!address || typeof address !== 'string') return '';
   const normalizedAddress = address.trim();
-  const safeStart = Number.isInteger(startChars) && startChars >= 0 ? startChars : 4;
-  const safeEnd = Number.isInteger(endChars) && endChars >= 0 ? endChars : 4;
+  const safeStart = Number.isInteger(startChars) && startChars >= 0 ? startChars : DEFAULT_TRUNCATE_START;
+  const safeEnd = Number.isInteger(endChars) && endChars >= 0 ? endChars : DEFAULT_TRUNCATE_END;
   if (normalizedAddress.length <= safeStart + safeEnd) return normalizedAddress;
   if (safeEnd === 0) return `${normalizedAddress.slice(0, safeStart)}...`;
   return `${normalizedAddress.slice(0, safeStart)}...${normalizedAddress.slice(-safeEnd)}`;
