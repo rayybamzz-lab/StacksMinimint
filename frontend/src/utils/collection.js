@@ -10,6 +10,14 @@
  * Maximum character length for a token URI accepted by the contract.
  */
 export const MAX_TOKEN_URI_LENGTH = 256
+export const DAY_MS = 24 * HOUR_MS
+
+export const METADATA_LABELS = {
+  IPFS: 'IPFS metadata',
+  WEB: 'Web metadata',
+  DEFAULT: 'Metadata URI'
+};
+
 const ASCII_PATTERN = /^[\x20-\x7E]*$/
 
 /**
@@ -125,18 +133,18 @@ export function getMetadataLabel(uri) {
   const kind = getMetadataKind(normalized)
 
   if (kind === 'ipfs') {
-    return 'IPFS metadata'
+    return METADATA_LABELS.IPFS
   }
 
   if (kind === 'https' || kind === 'http') {
     try {
       return new URL(normalized).hostname.replace(/^www\./, '')
     } catch {
-      return 'Web metadata'
+      return METADATA_LABELS.WEB
     }
   }
 
-  return 'Metadata URI'
+  return METADATA_LABELS.DEFAULT
 }
 
 /**
