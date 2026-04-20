@@ -9,17 +9,21 @@
 
 import { useState, useEffect } from 'react'
 import { useWallet, useContract, useToast } from './hooks'
-import { 
-  Header, 
-  MintCard, 
-  Stats, 
-  RecentMints, 
-  Gallery, 
-  Footer, 
+import {
+  Header,
+  MintCard,
+  Stats,
+  RecentMints,
+  Gallery,
+  Footer,
   ErrorBoundary,
   Toast
 } from './components'
 import './App.css'
+
+const SCROLL_THRESHOLD = 400
+const RECENT_MINTS_LIMIT = 5
+const DOCUMENT_TITLE_BASE = 'StacksMinimint - NFT Minting on Stacks'
 
 function App() {
   const { address, isConnected, connect, disconnect, isConnecting } = useWallet()
@@ -31,7 +35,7 @@ function App() {
 
   useEffect(() => {
     const checkScrollTop = () => {
-      const shouldShow = window.pageYOffset > 400
+      const shouldShow = window.pageYOffset > SCROLL_THRESHOLD
       setShowScroll(prev => (prev === shouldShow ? prev : shouldShow))
     }
     checkScrollTop()
@@ -41,8 +45,7 @@ function App() {
 
   // Update document title based on connection state
   useEffect(() => {
-    const baseTitle = 'StacksMinimint - NFT Minting on Stacks'
-    document.title = isConnected ? `Connected - ${baseTitle}` : baseTitle
+    document.title = isConnected ? `Connected - ${DOCUMENT_TITLE_BASE}` : DOCUMENT_TITLE_BASE
   }, [isConnected])
 
   const scrollToTop = () => {
@@ -53,7 +56,7 @@ function App() {
     const result = await mint(tokenURI)
     if (result) {
       showToast('Transaction submitted to Stacks.', 'success')
-      setRecentMints(prev => [result, ...prev].slice(0, 5))
+      setRecentMints(prev => [result, ...prev].slice(0, RECENT_MINTS_LIMIT))
     }
     return result
   }
