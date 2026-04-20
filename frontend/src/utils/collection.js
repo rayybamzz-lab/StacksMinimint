@@ -72,9 +72,9 @@ export function formatRelativeTime(timestamp) {
 
   const now = Date.now()
   const diff = Math.max(now - normalizedTime, 0)
-  const minutes = Math.floor(diff / 60000)
-  const hours = Math.floor(diff / 3600000)
-  const days = Math.floor(diff / 86400000)
+  const minutes = Math.floor(diff / MINUTE_MS)
+  const hours = Math.floor(diff / HOUR_MS)
+  const days = Math.floor(diff / DAY_MS)
 
   if (minutes < 1) return 'Just now'
   if (minutes < 60) return `${minutes}m ago`
