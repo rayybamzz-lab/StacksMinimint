@@ -21,6 +21,12 @@ export {
   STACKS_NETWORK_CONFIG
 } from './constants';
 
+export const EXPLORER_URL_TYPES = {
+  TX: 'txid',
+  TOKEN: 'token',
+  ADDRESS: 'address'
+};
+
 /**
  * Generates an explorer URL for a given type (txid, token, address).
  * @param {string} type - The type of link ('txid', 'token', 'address').
@@ -38,13 +44,13 @@ function getBaseExplorerUrl(type, identifier) {
 }
 
 export function getExplorerUrl(txId) {
-  return getBaseExplorerUrl('txid', txId);
+  return getBaseExplorerUrl(EXPLORER_URL_TYPES.TX, txId);
 }
 
 export function getTokenExplorerUrl(tokenId) {
-  return getBaseExplorerUrl('token', tokenId);
+  return getBaseExplorerUrl(EXPLORER_URL_TYPES.TOKEN, tokenId);
 }
 
 export function getAddressExplorerUrl(address) {
-  return getBaseExplorerUrl('address', address);
+  return getBaseExplorerUrl(EXPLORER_URL_TYPES.ADDRESS, address);
 }
